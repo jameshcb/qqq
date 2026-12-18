@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.3
+
+- **开场词「模型：」行直接说选哪一档**（2026-12-18 James：「描述还是不够精准，Effort是总称，分别还有5个选项：Low、Medium、High、Extra high、Max，开新窗直接告诉我选哪一档」）。病因：1.7.2 写成 `Opus · Effort High`，读的人分不清 High 是档名还是形容词，也看不出一共有几档。改：`references/model-effort.md` 判定表与产出格式改成「选 Opus，Effort 选 High（五档：Low / Medium / High / Extra high / Max）—— 理由：…；调法：…」，补「Effort 是总称、界面五个选项」一段，滑块显示名由「推断」改为用户确认；开场词模板第 14 行同步；evals 第 2 条期望同步。脚本不动（`open-handoff.mjs` 按行原样带「模型：」那一行）。
+
 ## 1.7.2
 
 - **开场词「模型：」行改成用户在 VS Code 里照着就能调的写法**（2026-12-18 James：「新窗提示用 effort high 我没找到」）。病因两处：① 原写 `/model opus + /effort high`，而 `/effort` 命令在 VS Code 插件里没有文档、界面上找不到；插件里调 effort 是点输入框下方模型名 → Effort 滑块（回车存为该模型默认、s 只改本窗）② 判定表与数据快照写「Claude Code 默认 high / 全局默认档」—— 对 Opus 5.5 不成立（出厂 Medium），本机 `settings.json` 的 `modelSettings` 还按模型另存一档，「延续默认档」读者看不出是哪档。改：`references/model-effort.md` 判定表改用界面显示名（Opus · Effort High / Extra high …）、补「档位怎么理解」「怎么调」两节（依官方文档 model-config / vs-code-guide，「Extra high = xhigh」标明是推断）、删「默认 high」的说法、effort 一律写显式档名；开场词模板第 14 行同步并附一句调法；evals 第 2 条期望同步。

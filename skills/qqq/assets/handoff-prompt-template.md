@@ -11,7 +11,7 @@
 4. 复验 git branch/status，并检查是否落后 upstream
 当前状态：<1–2 句，只说最新落点；详情指向交接文件>
 下一步（先和我确认）：▶ <选项 A>  ▶ <选项 B>  ▶ <选项 C>
-模型：建议 <Opus|Sonnet|Fable> · Effort <Low|Medium|High|Extra high>（<一句判定理由>）—— 输入框下方点模型名调 Effort，按 s 只改本窗
+模型：选 <Opus|Sonnet|Fable>，Effort 选 <Low|Medium|High|Extra high|Max 之一>（五档：Low / Medium / High / Extra high / Max）—— 理由：<一句判定理由>；调法：输入框下方点模型名 → Effort 滑块，按 s 只改本窗
 纪律：遵守 <项目 CLAUDE.md 的具体章节或“项目约定”>；本窗新教训=<一句或“无”>；待决=<一句或“无”>
 ```
 
