@@ -59,11 +59,19 @@ try {
   })
     .format(now)
     .replace(",", "");
+  // 1.7.1:指针两档都带上交接文件里的「模型：」那一行。中文全文编码后几乎必超 1900、总落到指针档,
+  //   而模型建议原先只住在文件里 ⇒ 用户在新窗发送前看不到它,建议形同没写(2026-12-18 用户实发「怎么没有了」)。
+  //   放在预填框里 = 发送前就在眼前,要换模型先切再发。文件里没有这行就不带(validate-handoff 会另报警告)。
+  const modelLine = (handoff.match(/^模型[：:].*$/m) ?? [""])[0].trim();
+  const modelPart = modelLine ? `\n${modelLine}\n` : "";
   const shortText =
     `🪟 ${stamp} 开窗 · 接 ${project} · 本窗:${topic}。` +
+    modelPart +
     `先读 ${file} 全文，再复验项目 HANDOFF 和 git 状态；文件若不存在，改读项目 HANDOFF 与今天的 session 记录。`;
   const pointerPrompt = encodeURIComponent(shortText);
-  const minimalPrompt = encodeURIComponent(`读取交接文件：${file}`);
+  const minimalWithModel = encodeURIComponent(`读取交接文件：${file}${modelLine ? `\n${modelLine}` : ""}`);
+  const minimalPrompt =
+    minimalWithModel.length <= 1900 ? minimalWithModel : encodeURIComponent(`读取交接文件：${file}`);
   let mode = "full";
   let prompt = fullPrompt;
   if (fullPrompt.length > 1900) {
@@ -82,6 +90,8 @@ try {
     mode,
     encodedPromptLength: prompt.length,
     urlLength: url.length,
+    // 预填里有没有带上模型那行(全文档本来就含它;指针档看上面拼没拼进去)
+    modelLineCarried: modelLine !== "" && decodeURIComponent(prompt).includes(modelLine),
     file,
     opened: false,
   };
