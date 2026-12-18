@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2
+
+- **开场词「模型：」行改成用户在 VS Code 里照着就能调的写法**（2026-12-18 James：「新窗提示用 effort high 我没找到」）。病因两处：① 原写 `/model opus + /effort high`，而 `/effort` 命令在 VS Code 插件里没有文档、界面上找不到；插件里调 effort 是点输入框下方模型名 → Effort 滑块（回车存为该模型默认、s 只改本窗）② 判定表与数据快照写「Claude Code 默认 high / 全局默认档」—— 对 Opus 5.5 不成立（出厂 Medium），本机 `settings.json` 的 `modelSettings` 还按模型另存一档，「延续默认档」读者看不出是哪档。改：`references/model-effort.md` 判定表改用界面显示名（Opus · Effort High / Extra high …）、补「档位怎么理解」「怎么调」两节（依官方文档 model-config / vs-code-guide，「Extra high = xhigh」标明是推断）、删「默认 high」的说法、effort 一律写显式档名；开场词模板第 14 行同步并附一句调法；evals 第 2 条期望同步。
+
 ## 1.7.1
 
 - **下窗模型建议要到用户眼前**（2026-12-18 James 原话：「我之前说过每次开新窗要提醒用什么模型，现在怎么没有了」）。病因：开场词文件里一直有「模型：」那行，但中文全文编码后几乎必超 1900、`open-handoff.mjs` 总落到「短指针」档，而短指针那句是写死的、不带模型行 ⇒ 用户在新窗发送前看不到，建议形同没写。改：短指针与最小指针两档都从交接文件里取「模型：」那一行拼进预填框（最小指针拼上超长才退回不带）；dry-run / 开窗结果多一个 `modelLineCarried` 字段标明带上没有。SKILL §9 最终回报加一条：把「模型：」那行原样复述。

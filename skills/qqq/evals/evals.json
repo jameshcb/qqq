@@ -25,7 +25,7 @@
         "Selects handoff mode",
         "Does not commit, push, or open a new window",
         "Produces a prompt containing 先读, 当前状态, and 下一步",
-        "Includes a 模型 suggestion line with /model and /effort chosen from the next-window topic",
+        "Includes a 模型 suggestion line naming a model (Opus/Sonnet/Fable) and an explicit Effort level (Low/Medium/High/Extra high) chosen from the next-window topic, plus how to change it in the VS Code UI",
         "Session section still carries the two fixed lines 帮助/FAQ: 有/无（…） and qqq 版本: X.Y.Z, validated by validate-session.mjs",
         "Receipt line reports commit ✗ / push ✗ / 开窗 ✗ each with the reason handoff mode",
         "Does not copy completed-history details into HANDOFF"
